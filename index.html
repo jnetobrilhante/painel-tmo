@@ -132,16 +132,18 @@ function toHora(c){if(!c||c.v==null)return"";var v=c.v,m;
   if(typeof v==="number"&&v<1){var mi=Math.round(v*1440);return p2(Math.floor(mi/60))+":"+p2(mi%60)}
   m=/(\d\d?)[:h](\d\d)/.exec(String(c.f||v));return m?p2(+m[1])+":"+m[2]:String(c.f||v)}
 function txt(c){return c&&c.v!=null?String(c.f!=null&&typeof c.v!=="string"?c.f:c.v):""}
+/* "Todo dia" = segunda a sexta a partir da data; "Toda semana" (ou "Sim") = mesmo dia da semana */
+function rep(v){v=norm(v);if(v.indexOf("todo")===0||v.indexOf("diari")===0)return"d";if(v.indexOf("toda")===0||v.indexOf("sem")===0||v.indexOf("s")===0)return"w";return""}
 function fromSheet(ag,pc){
   var A=[],P=[],i,r;
   for(i=0;i<ag.length;i++){r=ag[i].c||[];var d=toDate(r[0]),x=txt(r[3]);if(!d||!x)continue;
-    A.push({d:d,h:toHora(r[1]),t:txt(r[2]),x:x,l:txt(r[4]),r:norm(txt(r[5])).indexOf("s")===0})}
+    A.push({d:d,h:toHora(r[1]),t:txt(r[2]),x:x,l:txt(r[4]),r:rep(txt(r[5]))})}
   for(i=0;i<pc.length;i++){r=pc[i].c||[];var ini=txt(r[1]);if(!ini)continue;
     var pe=txt(r[6]).split(";"),pp=[];for(var j=0;j<pe.length;j++){var q=pe[j].replace(/^\s+|\s+$/g,"");if(q)pp.push(q)}
     P.push({s:norm(txt(r[0]))==="pronto",i:ini,p:txt(r[2]),dx:txt(r[3]),tm:txt(r[4]),pv:toDate(r[5]),pe:pp})}
   return{agenda:A,pac:P}}
 function fromExemplo(){var A=[],P=[],i,e;
-  for(i=0;i<EXEMPLO.agenda.length;i++){e=EXEMPLO.agenda[i];var q=e.d.split("-");A.push({d:new Date(+q[0],q[1]-1,+q[2]),h:e.h,t:e.t,x:e.x,l:e.l,r:e.r})}
+  for(i=0;i<EXEMPLO.agenda.length;i++){e=EXEMPLO.agenda[i];var q=e.d.split("-");A.push({d:new Date(+q[0],q[1]-1,+q[2]),h:e.h,t:e.t,x:e.x,l:e.l,r:e.r?"w":""})}
   for(i=0;i<EXEMPLO.pac.length;i++){e=EXEMPLO.pac[i];var v=e.pv?e.pv.split("-"):null;P.push({s:e.s==="pronto",i:e.i,p:e.p,dx:e.dx,tm:e.tm,pv:v?new Date(+v[0],v[1]-1,+v[2]):null,pe:e.pe})}
   return{agenda:A,pac:P}}
 /* leitura da planilha por JSONP (funciona em navegadores antigos, sem CORS) */
@@ -160,7 +162,7 @@ function done(){if(!got.a||!got.p)return;clearTimeout(timer);
 function fail(){if(!S){S=fromExemplo();SRC="exemplo"}else if(SRC==="planilha")SRC="offline";render()}
 function monday(now){var d=new Date(now.getTime());d.setHours(0,0,0,0);var w=d.getDay();d.setDate(d.getDate()+(w===0?1:w===6?2:1-w));return d}
 function evsOn(day){var k=key(day),w=day.getDay(),o=[];
-  for(var i=0;i<S.agenda.length;i++){var e=S.agenda[i];if(e.r?(e.d.getDay()===w&&e.d<=day):key(e.d)===k)o.push(e)}
+  for(var i=0;i<S.agenda.length;i++){var e=S.agenda[i];if(e.r==="d"?(key(e.d)<=k):e.r?(e.d.getDay()===w&&key(e.d)<=k):key(e.d)===k)o.push(e)}
   o.sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:0});return o}
 function at(day,h){var d=new Date(day.getTime()),m=/^(\d\d?):(\d\d)/.exec(h||"");if(m)d.setHours(+m[1],+m[2]);return d}
 function fmtIn(ms){var m=Math.round(ms/60000);if(m<1)return"agora";if(m<60)return"em "+m+" min";var h=Math.floor(m/60),r=m%60;return"em "+h+" h"+(r?" "+r+" min":"")}
