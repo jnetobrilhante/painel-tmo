@@ -59,24 +59,25 @@ h2 small{float:right;font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-w
 .none{color:#587166;text-align:center;padding:1.4em .4em;font-size:1.05em}
 .pts{-webkit-flex:1;flex:1;min-height:0;overflow:hidden}
 .tot{display:-webkit-flex;display:flex;margin-bottom:.5em}
-.tot div{-webkit-flex:1;flex:1;border-radius:.8em;padding:.5em .9em;font-size:1.1em;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.tot div{-webkit-flex:1;flex:1;border-radius:.8em;padding:.4em .8em;font-size:1em;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
 .tot div:first-child{margin-right:.7em;background:#179156;color:#fff}
 .tot div.qp{background:#fff1d9;color:#a35a00}
-.tot strong{font-size:2.6em;line-height:1;margin-right:.3em}
+.tot strong{font-size:2.1em;line-height:1;margin-right:.3em}
 .grp{font-size:1em;font-weight:700;color:#587166;margin:.4em 0 .35em}
-.pt{background:#fff;border:1px solid #d5e4da;border-radius:.8em;padding:.5em .9em;margin-bottom:.55em}
+.pt{background:#fff;border:1px solid #d5e4da;border-radius:.7em;padding:.4em .75em;margin-bottom:.45em}
 .pt .r{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
-.pt .ini{font-size:1.7em;font-weight:700;color:#0b5e3a;margin-right:.55em;white-space:nowrap}
+.pt .ini{font-size:1.4em;font-weight:700;color:#0b5e3a;margin-right:.55em;white-space:nowrap}
 .pt.qp .ini{color:#a35a00}
-.pt .m{-webkit-flex:1;flex:1;min-width:0;font-size:1em;color:#587166;line-height:1.25}
+.pt .m{-webkit-flex:1;flex:1;min-width:0;font-size:.9em;color:#587166;line-height:1.25}
 .pt .m b{color:#10261c}
 .pt .pv{text-align:right;margin-left:.6em;white-space:nowrap}
-.pt .pv b{display:block;font-size:1.35em}
-.pt .pv span{font-size:.9em;color:#587166}
+.pt .pv b{display:block;font-size:1.1em}
+.pt .pv span{font-size:.8em;color:#587166}
 .pt .pv.soon b{color:#179156}
-.pe{margin-top:.35em}
-.pe span{display:inline-block;background:#fff1d9;color:#a35a00;border-radius:2em;padding:.1em .65em;font-size:.95em;font-weight:700;margin:0 .3em .3em 0}
-.okl{font-size:.95em;color:#179156;font-weight:700;margin-top:.15em}
+.pe{margin-top:.3em}
+.pe em{font-style:normal;font-weight:700;color:#a35a00;font-size:.85em;margin-right:.35em}
+.pe span{display:inline-block;background:#fff1d9;color:#a35a00;border-radius:2em;padding:.08em .55em;font-size:.85em;font-weight:700;margin:0 .3em .3em 0}
+.okl{font-size:.9em;color:#179156;font-weight:700;margin-top:.15em}
 footer{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:.3em 2em .7em;font-size:.95em;color:#587166}
 footer i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;vertical-align:-.1em;margin-right:.35em}
 footer .lg{margin-right:1.6em}
@@ -134,13 +135,15 @@ function toHora(c){if(!c||c.v==null)return"";var v=c.v,m;
 function txt(c){return c&&c.v!=null?String(c.f!=null&&typeof c.v!=="string"?c.f:c.v):""}
 /* "Todo dia" = segunda a sexta a partir da data; "Toda semana" (ou "Sim") = mesmo dia da semana */
 function rep(v){v=norm(v);if(v.indexOf("todo")===0||v.indexOf("diari")===0)return"d";if(v.indexOf("toda")===0||v.indexOf("sem")===0||v.indexOf("s")===0)return"w";return""}
+/* se alguém escrever o nome inteiro, o painel mostra só as iniciais (LGPD) */
+function sigla(n){n=String(n).replace(/^\s+|\s+$/g,"");if(n.indexOf(" ")<0)return n;var w=n.split(/\s+/),o="";for(var i=0;i<w.length;i++){var c=w[i].charAt(0);if(/^(da|de|do|das|dos|e)$/i.test(w[i]))continue;o+=c.toUpperCase()+"."}return o}
 function fromSheet(ag,pc){
   var A=[],P=[],i,r;
   for(i=0;i<ag.length;i++){r=ag[i].c||[];var d=toDate(r[0]),x=txt(r[3]);if(!d||!x)continue;
     A.push({d:d,h:toHora(r[1]),t:txt(r[2]),x:x,l:txt(r[4]),r:rep(txt(r[5]))})}
   for(i=0;i<pc.length;i++){r=pc[i].c||[];var ini=txt(r[1]);if(!ini)continue;
     var pe=txt(r[6]).split(";"),pp=[];for(var j=0;j<pe.length;j++){var q=pe[j].replace(/^\s+|\s+$/g,"");if(q)pp.push(q)}
-    P.push({s:norm(txt(r[0]))==="pronto",i:ini,p:txt(r[2]),dx:txt(r[3]),tm:txt(r[4]),pv:toDate(r[5]),pe:pp})}
+    P.push({s:norm(txt(r[0]))==="pronto",i:sigla(ini),p:txt(r[2]),dx:txt(r[3]),tm:txt(r[4]),pv:toDate(r[5]),pvt:txt(r[5]),pe:pp})}
   return{agenda:A,pac:P}}
 function fromExemplo(){var A=[],P=[],i,e;
   for(i=0;i<EXEMPLO.agenda.length;i++){e=EXEMPLO.agenda[i];var q=e.d.split("-");A.push({d:new Date(+q[0],q[1]-1,+q[2]),h:e.h,t:e.t,x:e.x,l:e.l,r:e.r?"w":""})}
@@ -183,16 +186,16 @@ function render(){
   $("week").innerHTML=h;
   var f=new Date(m.getTime());f.setDate(m.getDate()+4);$("wr").innerHTML=dm(m)+" a "+dm(f);
   if(next){var same=key(next.d)===hoje;
-    $("nx").innerHTML='<span class="h F">'+esc(next.e.h)+'</span>'+(same?"":DA[next.d.getDay()]+" · ")+esc(next.e.x)+(next.e.l?" · "+esc(next.e.l):"")+'<span class="in">'+(same?fmtIn(next.st-now):DL[next.d.getDay()])+'</span>'}
+    $("nx").innerHTML='<span class="h F">'+esc(next.e.h)+'</span>'+esc(next.e.x)+(next.e.l?" · "+esc(next.e.l):"")+'<span class="in">'+(same?fmtIn(next.st-now):DL[next.d.getDay()])+'</span>'}
   else $("nx").innerHTML="Sem mais compromissos nesta semana";
   $("kp").innerHTML='<div><strong>'+cnt.int+'</strong>Internações<br>na semana</div><div><strong>'+cnt.con+'</strong>Consultas<br>na semana</div><div><strong>'+cnt.reu+'</strong>Reuniões<br>na semana</div>';
   var pr=[],qp=[];for(i=0;i<S.pac.length;i++)(S.pac[i].s?pr:qp).push(S.pac[i]);
   function bypv(a,b){var x=a.pv?a.pv.getTime():9e15,y=b.pv?b.pv.getTime():9e15;return x-y}pr.sort(bypv);qp.sort(bypv);
   var t0=new Date(now.getTime());t0.setHours(0,0,0,0);
-  function card(x,ok){var pv='<div class="pv"><b class="F">a definir</b><span>previsão</span></div>';
+  function card(x,ok){var pv='<div class="pv"><b class="F">'+(x.pvt?esc(x.pvt):"a definir")+'</b><span>previsão</span></div>';
     if(x.pv){var n=Math.round((x.pv-t0)/864e5);pv='<div class="pv'+(n<=3&&n>=0?" soon":"")+'"><b class="F">'+dm(x.pv)+' '+DA[x.pv.getDay()]+'</b><span>'+(n===0?"hoje":n===1?"amanhã":n===-1?"ontem":n<0?"há "+(-n)+" dias":"em "+n+" dias")+'</span></div>'}
-    var s='<div class="pt'+(ok?"":" qp")+'"><div class="r"><span class="ini F">'+esc(x.i)+'</span><div class="m"><b>'+esc(x.tm)+'</b>'+(x.dx?" · "+esc(x.dx):"")+(x.p?"<br>Prontuário "+esc(x.p):"")+(ok?'<div class="okl">Liberado para internação</div>':"")+'</div>'+pv+'</div>';
-    if(!ok&&x.pe.length){s+='<div class="pe">';for(var j=0;j<x.pe.length;j++)s+='<span>'+esc(x.pe[j])+'</span>';s+='</div>'}
+    var s='<div class="pt'+(ok?"":" qp")+'"><div class="r"><span class="ini F">'+esc(x.i)+'</span><div class="m"><b>'+esc(x.tm)+'</b>'+(x.dx?" · "+esc(x.dx):"")+(x.p?"<br>Prontuário "+esc(x.p):"")+(ok&&!x.pe.length?'<div class="okl">Liberado para internação</div>':"")+'</div>'+pv+'</div>';
+    if(x.pe.length){s+='<div class="pe">'+(ok?'<em>Pendente:</em>':"");for(var j=0;j<x.pe.length;j++)s+='<span>'+esc(x.pe[j])+'</span>';s+='</div>'}
     return s+'</div>'}
   var o='<div class="tot F"><div><strong>'+pr.length+'</strong>'+(pr.length===1?"pronto":"prontos")+'</div><div class="qp"><strong>'+qp.length+'</strong>quase '+(qp.length===1?"pronto":"prontos")+'</div></div>';
   if(pr.length){o+='<div class="grp">Prontos</div>';for(i=0;i<pr.length;i++)o+=card(pr[i],1)}
