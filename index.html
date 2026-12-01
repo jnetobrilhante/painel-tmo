@@ -78,6 +78,13 @@ h2 small{float:right;font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-w
 .pe em{font-style:normal;font-weight:700;color:#a35a00;font-size:.85em;margin-right:.35em}
 .pe span{display:inline-block;background:#fff1d9;color:#a35a00;border-radius:2em;padding:.08em .55em;font-size:.85em;font-weight:700;margin:0 .3em .3em 0}
 .okl{font-size:.9em;color:#179156;font-weight:700;margin-top:.15em}
+#sp .pts{-webkit-flex:1;flex:1}
+.nh{margin-top:.5em}
+.notes{max-height:38%;overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:.2em .1em 0}
+.note{width:48%;margin:0 4% .6em 0;padding:.6em .75em .7em;font-size:1.05em;line-height:1.25;color:#2d2a12;background:#fff4a8;border-radius:.15em .15em .9em .15em;box-shadow:0 .15em .35em rgba(0,0,0,.14);-webkit-transform:rotate(-1deg);transform:rotate(-1deg)}
+.note:nth-child(2n){margin-right:0;-webkit-transform:rotate(1deg);transform:rotate(1deg)}
+.note.verde{background:#d4f2dc;color:#0d3b22}.note.azul{background:#d6e8fb;color:#0e2f52}.note.rosa{background:#fbdbe6;color:#5a1830}
+.note small{display:block;font-size:.75em;opacity:.7;margin-top:.3em}
 footer{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:.3em 2em .7em;font-size:.95em;color:#587166}
 footer i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;vertical-align:-.1em;margin-right:.35em}
 footer .lg{margin-right:1.6em}
@@ -100,7 +107,7 @@ footer .sp{-webkit-flex:1;flex:1}
 </div>
 <main>
   <section id="sa"><h2 class="F">Agenda da semana <small id="wr"></small></h2><div class="week" id="week"></div></section>
-  <section id="sp"><h2 class="F">Pacientes para TMO <small>prontos e quase prontos</small></h2><div class="pts" id="pts"></div></section>
+  <section id="sp"><h2 class="F">Pacientes para TMO <small>prontos e quase prontos</small></h2><div class="pts" id="pts"></div><h2 class="F nh" id="nh">Lembretes</h2><div class="notes" id="notes"></div></section>
 </main>
 <footer>
   <span class="lg"><i style="background:#0f7d47"></i>Internação</span><span class="lg"><i style="background:#1b67ad"></i>Consulta</span><span class="lg"><i style="background:#86398f"></i>Reunião</span><span class="lg"><i style="background:#5f6f68"></i>Outro</span>
@@ -109,14 +116,14 @@ footer .sp{-webkit-flex:1;flex:1}
 </div>
 <script>
 var SHEET_ID="1azR2sSOiCPhjr3b8SmaV0cHnNt_pfKTAw97nSxsf0cw";
-var PAGE_VER="20261201152227";
+var PAGE_VER="20261201154813";
 var EXEMPLO={"agenda": [{"d": "2026-11-30", "h": "07:30", "t": "reuniao", "x": "Visita multiprofissional", "l": "Enfermaria do TMO", "r": true}, {"d": "2026-11-30", "h": "08:00", "t": "reuniao", "x": "Passagem de plantão da navegação", "l": "Sala de reunião", "r": false}, {"d": "2026-11-30", "h": "14:00", "t": "internacao", "x": "Internação para TMO autólogo – M.S.A.", "l": "Leito 05", "r": false}, {"d": "2026-12-01", "h": "09:30", "t": "consulta", "x": "Consulta pré-TMO – J.R.L.", "l": "Ambulatório de TMO", "r": false}, {"d": "2026-12-01", "h": "14:00", "t": "consulta", "x": "Consulta de enfermagem – A.P.C.", "l": "Ambulatório de TMO", "r": false}, {"d": "2026-12-02", "h": "10:00", "t": "reuniao", "x": "Reunião multiprofissional do TMO", "l": "Sala de reunião", "r": true}, {"d": "2026-12-02", "h": "15:00", "t": "consulta", "x": "Avaliação odontológica – J.R.L.", "l": "Odontologia", "r": false}, {"d": "2026-12-03", "h": "08:30", "t": "internacao", "x": "Internação para TMO autólogo – C.F.B.", "l": "Leito 03", "r": false}, {"d": "2026-12-03", "h": "13:30", "t": "consulta", "x": "Retorno pós-TMO D+30 – R.M.S.", "l": "Ambulatório de TMO", "r": false}, {"d": "2026-12-04", "h": "09:00", "t": "outro", "x": "Coleta de células-tronco – A.P.C.", "l": "Hemoterapia", "r": false}, {"d": "2026-12-04", "h": "11:00", "t": "reuniao", "x": "Alinhamento com a equipe de aférese", "l": "Sala de reunião", "r": false}, {"d": "2026-12-04", "h": "14:00", "t": "consulta", "x": "Consulta pré-TMO – L.G.T.", "l": "Ambulatório de TMO", "r": false}], "pac": [{"s": "pronto", "i": "M.S.A.", "p": "000123", "dx": "Linfoma de Hodgkin", "tm": "Autólogo", "pv": "2026-11-30", "pe": []}, {"s": "pronto", "i": "C.F.B.", "p": "000456", "dx": "Mieloma múltiplo", "tm": "Autólogo", "pv": "2026-12-03", "pe": []}, {"s": "quase", "i": "J.R.L.", "p": "000789", "dx": "Linfoma não Hodgkin", "tm": "Autólogo", "pv": "2026-12-10", "pe": ["Avaliação odontológica", "Ecocardiograma"]}, {"s": "quase", "i": "A.P.C.", "p": "000321", "dx": "Mieloma múltiplo", "tm": "Autólogo", "pv": "", "pe": ["Coleta de células-tronco", "Termo de consentimento"]}, {"s": "quase", "i": "L.G.T.", "p": "000654", "dx": "Linfoma de Hodgkin", "tm": "Autólogo", "pv": "", "pe": ["Sorologias", "Espirometria", "Avaliação social"]}]};
 </script>
 <script>
 (function(){
 var DL=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],DA=["dom","seg","ter","qua","qui","sex","sáb"];
 var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
-var S=null,SRC="",LAST="";
+var S=null,SRC="",LAST="",NOTES=[];
 function $(id){return document.getElementById(id)}
 function p2(n){return(n<10?"0":"")+n}
 function key(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
@@ -146,6 +153,7 @@ function fromSheet(ag,pc){
     var pe=txt(r[6]).split(";"),pp=[];for(var j=0;j<pe.length;j++){var q=pe[j].replace(/^\s+|\s+$/g,"");if(q)pp.push(q)}
     P.push({s:norm(txt(r[0]))==="pronto",i:sigla(ini),p:txt(r[2]),dx:txt(r[3]),tm:txt(r[4]),pv:toDate(r[5]),pvt:txt(r[5]),pe:pp})}
   return{agenda:A,pac:P}}
+function fromNotes(rows){var o=[];for(var i=0;i<rows.length;i++){var r=rows[i].c||[],t=txt(r[0]);if(!t)continue;o.push({t:t,c:norm(txt(r[1])),ate:toDate(r[2])})}return o}
 function fromExemplo(){var A=[],P=[],i,e;
   for(i=0;i<EXEMPLO.agenda.length;i++){e=EXEMPLO.agenda[i];var q=e.d.split("-");A.push({d:new Date(+q[0],q[1]-1,+q[2]),h:e.h,t:e.t,x:e.x,l:e.l,r:e.r?"w":""})}
   for(i=0;i<EXEMPLO.pac.length;i++){e=EXEMPLO.pac[i];var v=e.pv?e.pv.split("-"):null;P.push({s:e.s==="pronto",i:e.i,p:e.p,dx:e.dx,tm:e.tm,pv:v?new Date(+v[0],v[1]-1,+v[2]):null,pe:e.pe})}
@@ -155,7 +163,8 @@ var got={},timer=null;
 function load(){if(!SHEET_ID||SHEET_ID.indexOf("__")===0){if(!S){S=fromExemplo();SRC="exemplo";render()}return}
   got={};var n=+new Date();
   window.__tmoA=function(j){got.a=j;done()};window.__tmoP=function(j){got.p=j;done()};
-  add("Agenda","__tmoA",n);add("Pacientes","__tmoP",n);
+  window.__tmoL=function(j){if(j&&j.status!=="error"&&j.table){NOTES=fromNotes(j.table.rows||[]);render()}};
+  add("Agenda","__tmoA",n);add("Pacientes","__tmoP",n);add("Lembretes","__tmoL",n);
   clearTimeout(timer);timer=setTimeout(function(){if(!got.a||!got.p)fail()},20000)}
 function add(sh,cb,n){var s=document.createElement("script");
   s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json;responseHandler:"+cb+"&headers=1&sheet="+encodeURIComponent(sh)+"&_="+n;
@@ -203,6 +212,10 @@ function render(){
   if(qp.length){o+='<div class="grp">Quase prontos · pendências</div>';for(i=0;i<qp.length;i++)o+=card(qp[i],0)}
   if(!S.pac.length)o+='<div class="none">Nenhum paciente cadastrado</div>';
   $("pts").innerHTML=o;
+  var nt="",vis=0;for(i=0;i<NOTES.length;i++){var no=NOTES[i];if(no.ate&&key(no.ate)<hoje)continue;vis++;
+    var cc=no.c.indexOf("verde")===0?" verde":no.c.indexOf("azul")===0?" azul":no.c.indexOf("rosa")===0?" rosa":"";
+    nt+='<div class="note'+cc+'">'+esc(no.t)+(no.ate?'<small>até '+dm(no.ate)+'</small>':"")+'</div>'}
+  $("notes").innerHTML=nt;$("notes").style.display=vis?"":"none";$("nh").style.display=vis?"":"none";
   $("st").innerHTML=SRC==="exemplo"?'<span class="ex">Dados de exemplo</span>':SRC==="offline"?'<span class="ex">Sem conexão com a planilha</span>':"";
   $("upd").innerHTML=LAST?"Planilha lida às "+LAST:"";
 if(typeof keepScroll==="function")keepScroll();
@@ -212,8 +225,8 @@ function fit(){var w=window.innerWidth||document.documentElement.clientWidth,h=w
   document.body.style.fontSize=Math.max(8,Math.min(w/100,h/56.25))+"px"}
 /* rolagem automática lenta quando uma coluna não cabe */
 var SC=[];
-function keepScroll(){var els=document.querySelectorAll(".evs,.pts");for(var i=0;i<els.length;i++)if(SC[i])els[i].scrollTop=SC[i].y}
-setInterval(function(){var els=document.querySelectorAll(".evs,.pts");for(var i=0;i<els.length;i++){var el=els[i],s=SC[i]||(SC[i]={y:0,w:120}),max=el.scrollHeight-el.clientHeight;
+function keepScroll(){var els=document.querySelectorAll(".evs,.pts,.notes");for(var i=0;i<els.length;i++)if(SC[i])els[i].scrollTop=SC[i].y}
+setInterval(function(){var els=document.querySelectorAll(".evs,.pts,.notes");for(var i=0;i<els.length;i++){var el=els[i],s=SC[i]||(SC[i]={y:0,w:120}),max=el.scrollHeight-el.clientHeight;
   if(max<=2){el.scrollTop=0;continue}if(s.w>0){s.w--;continue}s.y++;el.scrollTop=s.y;if(s.y>=max){s.y=0;s.w=160;(function(e){setTimeout(function(){e.scrollTop=0},3000)})(el)}}},50);
 /* se uma versão nova do painel for publicada, recarrega sozinho */
 function checkVer(){try{var x=new XMLHttpRequest();x.open("GET","version.txt?_="+(+new Date()),true);
