@@ -212,7 +212,7 @@ function keepScroll(){var els=document.querySelectorAll(".evs,.pts");for(var i=0
 setInterval(function(){var els=document.querySelectorAll(".evs,.pts");for(var i=0;i<els.length;i++){var el=els[i],s=SC[i]||(SC[i]={y:0,w:120}),max=el.scrollHeight-el.clientHeight;
   if(max<=2){el.scrollTop=0;continue}if(s.w>0){s.w--;continue}s.y++;el.scrollTop=s.y;if(s.y>=max){s.y=0;s.w=160;(function(e){setTimeout(function(){e.scrollTop=0},3000)})(el)}}},50);
 window.onresize=fit;fit();render();load();
-setInterval(render,20000);setInterval(load,5*60000);
+setInterval(render,20000);setInterval(load,2*60000);
 setTimeout(function(){location.reload()},6*3600000);
 })();
 </script>
