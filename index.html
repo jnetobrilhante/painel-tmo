@@ -51,7 +51,9 @@ h2 small{float:right;font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-w
 .ev .h{font-weight:700;font-size:1.3em;margin-right:.35em}
 .ev .t{font-size:.9em;font-weight:700;color:#5f6f68}
 .ev.int .t{color:#0f7d47}.ev.con .t{color:#1b67ad}.ev.reu .t{color:#86398f}
-.ev.hd{border-left-color:#d4621b;background:#fdeee3}.ev.hd .t{color:#b8500f}
+.ev.hd{border-left-color:#d4621b;background:#fdeee3}.ev.hd .t{color:#b8500f;font-size:1em}
+.ev .tm{font-size:.85em;color:#8a4a1c;margin-top:.15em}
+.ev .cl{display:inline-block;margin-top:.3em;background:#d4621b;color:#fff;font-weight:700;font-size:.9em;border-radius:2em;padding:.08em .6em}
 .note .al{display:block;font-size:.75em;font-weight:700;margin-top:.3em}
 .note.ring{-webkit-animation:pisca 1s infinite;animation:pisca 1s infinite;box-shadow:0 0 0 .25em #d4621b}
 @-webkit-keyframes pisca{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.06);background:#ffd27a}}
@@ -130,7 +132,7 @@ footer .sp{-webkit-flex:1;flex:1}
 </div>
 <script>
 var SHEET_ID="1azR2sSOiCPhjr3b8SmaV0cHnNt_pfKTAw97nSxsf0cw";
-var PAGE_VER="20261202224908";
+var PAGE_VER="20261202230153";
 var EXEMPLO={"agenda": [{"d": "2026-11-30", "h": "07:30", "t": "reuniao", "x": "Visita multiprofissional", "l": "Enfermaria do TMO", "r": true}, {"d": "2026-11-30", "h": "08:00", "t": "reuniao", "x": "Passagem de plantão da navegação", "l": "Sala de reunião", "r": false}, {"d": "2026-11-30", "h": "14:00", "t": "internacao", "x": "Internação para TMO autólogo – M.S.A.", "l": "Leito 05", "r": false}, {"d": "2026-12-01", "h": "09:30", "t": "consulta", "x": "Consulta pré-TMO – J.R.L.", "l": "Ambulatório de TMO", "r": false}, {"d": "2026-12-01", "h": "14:00", "t": "consulta", "x": "Consulta de enfermagem – A.P.C.", "l": "Ambulatório de TMO", "r": false}, {"d": "2026-12-02", "h": "10:00", "t": "reuniao", "x": "Reunião multiprofissional do TMO", "l": "Sala de reunião", "r": true}, {"d": "2026-12-02", "h": "15:00", "t": "consulta", "x": "Avaliação odontológica – J.R.L.", "l": "Odontologia", "r": false}, {"d": "2026-12-03", "h": "08:30", "t": "internacao", "x": "Internação para TMO autólogo – C.F.B.", "l": "Leito 03", "r": false}, {"d": "2026-12-03", "h": "13:30", "t": "consulta", "x": "Retorno pós-TMO D+30 – R.M.S.", "l": "Ambulatório de TMO", "r": false}, {"d": "2026-12-04", "h": "09:00", "t": "outro", "x": "Coleta de células-tronco – A.P.C.", "l": "Hemoterapia", "r": false}, {"d": "2026-12-04", "h": "11:00", "t": "reuniao", "x": "Alinhamento com a equipe de aférese", "l": "Sala de reunião", "r": false}, {"d": "2026-12-04", "h": "14:00", "t": "consulta", "x": "Consulta pré-TMO – L.G.T.", "l": "Ambulatório de TMO", "r": false}], "pac": [{"s": "pronto", "i": "M.S.A.", "p": "000123", "dx": "Linfoma de Hodgkin", "tm": "Autólogo", "pv": "2026-11-30", "pe": []}, {"s": "pronto", "i": "C.F.B.", "p": "000456", "dx": "Mieloma múltiplo", "tm": "Autólogo", "pv": "2026-12-03", "pe": []}, {"s": "quase", "i": "J.R.L.", "p": "000789", "dx": "Linfoma não Hodgkin", "tm": "Autólogo", "pv": "2026-12-10", "pe": ["Avaliação odontológica", "Ecocardiograma"]}, {"s": "quase", "i": "A.P.C.", "p": "000321", "dx": "Mieloma múltiplo", "tm": "Autólogo", "pv": "", "pe": ["Coleta de células-tronco", "Termo de consentimento"]}, {"s": "quase", "i": "L.G.T.", "p": "000654", "dx": "Linfoma de Hodgkin", "tm": "Autólogo", "pv": "", "pe": ["Sorologias", "Espirometria", "Avaliação social"]}]};
 </script>
 <script>
@@ -162,7 +164,7 @@ function sigla(n){n=String(n).replace(/^\s+|\s+$/g,"");if(n.indexOf(" ")<0)retur
 function fromSheet(ag,pc){
   var A=[],P=[],i,r;
   for(i=0;i<ag.length;i++){r=ag[i].c||[];var d=toDate(r[0]),x=txt(r[3]);if(!d||!x)continue;
-    A.push({d:d,h:toHora(r[1]),t:txt(r[2]),x:x,l:txt(r[4]),r:rep(txt(r[5]))})}
+    A.push({d:d,h:toHora(r[1]),t:txt(r[2]),x:x,l:txt(r[4]),r:rep(txt(r[5])),tm:txt(r[6])})}
   for(i=0;i<pc.length;i++){r=pc[i].c||[];var ini=txt(r[1]);if(!ini)continue;
     var pe=txt(r[6]).split(";"),pp=[];for(var j=0;j<pe.length;j++){var q=pe[j].replace(/^\s+|\s+$/g,"");if(q)pp.push(q)}
     P.push({s:norm(txt(r[0]))==="pronto",i:sigla(ini),p:txt(r[2]),dx:txt(r[3]),tm:txt(r[4]),pv:toDate(r[5]),pvt:txt(r[5]),pe:pp})}
@@ -191,6 +193,9 @@ function monday(now){var d=new Date(now.getTime());d.setHours(0,0,0,0);var w=d.g
 function evsOn(day){var k=key(day),w=day.getDay(),o=[];
   for(var i=0;i<S.agenda.length;i++){var e=S.agenda[i];if(e.r==="d"?(key(e.d)<=k):e.r?(e.d.getDay()===w&&key(e.d)<=k):key(e.d)===k)o.push(e)}
   o.sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:0});return o}
+/* Hospital Dia: tipo de TMO e coletas de rotina dos alogênicos (seg: CMV e CSA; qui: CSA) */
+function hdExtra(e,d){if(tipo(e.t)[0]!=="hd"||!e.tm)return"";var a=norm(e.tm),o='<div class="tm">'+esc(e.tm)+'</div>';
+  if(a.indexOf("alog")===0){var w=d.getDay(),c=w===1?"CMV e CSA":w===4?"CSA":"";if(c)o+='<div class="cl">Coleta: '+c+'</div>'}return o}
 function at(day,h){var d=new Date(day.getTime()),m=/^(\d\d?):(\d\d)/.exec(h||"");if(m)d.setHours(+m[1],+m[2]);return d}
 function fmtIn(ms){var m=Math.round(ms/60000);if(m<1)return"agora";if(m<60)return"em "+m+" min";var h=Math.floor(m/60),r=m%60;return"em "+h+" h"+(r?" "+r+" min":"")}
 function render(){
@@ -205,7 +210,7 @@ function render(){
     for(var j=0;j<evs.length;j++){var e=evs[j],t=tipo(e.t);if(t[0])cnt[t[0]]++;
       var semH=!/^\d\d?:\d\d/.test(e.h||""),st=at(d,e.h),en=new Date(st.getTime()+3600000),cls=past?" done":semH?"":(now>=en?" done":(now>=st?" now":""));
       if(!next&&!semH&&st>now)next={e:e,st:st,d:d};
-      h+='<div class="ev '+t[0]+cls+'">'+(cls===" now"?'<span class="ag">agora</span>':"")+'<span class="h F">'+(semH?"Diário":esc(e.h))+'</span><span class="t">'+t[1]+'</span><div class="x">'+esc(e.x)+'</div>'+(e.l?'<div class="l">'+esc(e.l)+'</div>':"")+'</div>'}
+      h+='<div class="ev '+t[0]+cls+'">'+(cls===" now"?'<span class="ag">agora</span>':"")+''+(semH?"":'<span class="h F">'+esc(e.h)+'</span>')+'<span class="t">'+t[1]+'</span><div class="x">'+esc(e.x)+'</div>'+(e.l?'<div class="l">'+esc(e.l)+'</div>':"")+hdExtra(e,d)+'</div>'}
     h+='</div></div>'}
   $("week").innerHTML=h;
   var f=new Date(m.getTime());f.setDate(m.getDate()+4);$("wr").innerHTML=dm(m)+" a "+dm(f);
