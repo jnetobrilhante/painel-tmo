@@ -198,7 +198,11 @@ function fail(){if(!S){S={agenda:[],pac:[]};SRC="offline"}else SRC="offline";ren
 function monday(now){var d=new Date(now.getTime());d.setHours(0,0,0,0);var w=d.getDay();d.setDate(d.getDate()+(w===0?1:w===6?2:1-w));return d}
 function evsOn(day){var k=key(day),w=day.getDay(),o=[];
   for(var i=0;i<S.agenda.length;i++){var e=S.agenda[i];if(e.r==="d"?(key(e.d)<=k):e.r?(e.d.getDay()===w&&key(e.d)<=k):key(e.d)===k)o.push(e)}
-  o.sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:0});return o}
+  /* sem horário (ex.: Hospital Dia) fica logo abaixo do Huddle, se houver; senão, no topo */
+  var hud="";for(var j=0;j<o.length;j++)if(norm(o[j].x).indexOf("huddle")===0&&/^\d\d?:\d\d/.test(o[j].h||"")){hud=o[j].h;break}
+  var sk=function(e){return /^\d\d?:\d\d/.test(e.h||"")?e.h:(hud?hud+"~":"")};
+  for(j=0;j<o.length;j++)o[j].__i=j;
+  o.sort(function(a,b){var x=sk(a),y=sk(b);return x<y?-1:x>y?1:a.__i-b.__i});return o}
 /* Hospital Dia: tipo de TMO e coletas de rotina dos alogênicos (seg: CMV e CSA; qui: CSA) */
 function hdExtra(e,d){if(tipo(e.t)[0]!=="hd"||!e.tm)return"";var a=norm(e.tm),o='<div class="tm">'+esc(e.tm)+'</div>';
   if(a.indexOf("alog")===0){var w=d.getDay(),c=w===1?"CMV e CSA":w===4?"CSA":"";if(c)o+='<div class="cl">Coleta: '+c+'</div>'}return o}
