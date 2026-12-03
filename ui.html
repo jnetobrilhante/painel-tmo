@@ -55,9 +55,12 @@ h2 small{float:right;font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-w
 .ev .tm{font-size:.85em;color:#8a4a1c;margin-top:.15em}
 .ev .cl{display:inline-block;margin-top:.3em;background:#d4621b;color:#fff;font-weight:700;font-size:.9em;border-radius:2em;padding:.08em .6em}
 .note .al{display:block;font-size:.75em;font-weight:700;margin-top:.3em}
-.note.ring{-webkit-animation:pisca 1s infinite;animation:pisca 1s infinite;box-shadow:0 0 0 .25em #d4621b}
-@-webkit-keyframes pisca{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.06);background:#ffd27a}}
-@keyframes pisca{0%,100%{transform:scale(1)}50%{transform:scale(1.06);background:#ffd27a}}
+.note.ring{position:relative;z-index:2;-webkit-animation:vibra 2.4s infinite,acende 1.2s infinite;animation:vibra 2.4s infinite,acende 1.2s infinite}
+@-webkit-keyframes vibra{0%{-webkit-transform:rotate(0)}3%{-webkit-transform:rotate(-3deg) translateX(-.12em)}6%{-webkit-transform:rotate(3deg) translateX(.12em)}9%{-webkit-transform:rotate(-3deg) translateX(-.12em)}12%{-webkit-transform:rotate(3deg) translateX(.12em)}15%{-webkit-transform:rotate(-2deg)}18%,100%{-webkit-transform:rotate(-1deg)}}
+@keyframes vibra{0%{transform:rotate(0)}3%{transform:rotate(-3deg) translateX(-.12em)}6%{transform:rotate(3deg) translateX(.12em)}9%{transform:rotate(-3deg) translateX(-.12em)}12%{transform:rotate(3deg) translateX(.12em)}15%{transform:rotate(-2deg)}18%,100%{transform:rotate(-1deg)}}
+@-webkit-keyframes acende{0%,100%{box-shadow:0 0 .2em .1em rgba(255,193,7,.35)}50%{box-shadow:0 0 1.1em .45em rgba(255,193,7,.95)}}
+@keyframes acende{0%,100%{box-shadow:0 0 .2em .1em rgba(255,193,7,.35)}50%{box-shadow:0 0 1.1em .45em rgba(255,193,7,.95)}}
+.notes{padding:.6em .5em .2em!important}
 #alarm{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;display:none;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;background:rgba(11,94,58,.92);-webkit-animation:fundo 1.2s infinite;animation:fundo 1.2s infinite}
 @-webkit-keyframes fundo{0%,100%{background:rgba(11,94,58,.92)}50%{background:rgba(212,98,27,.92)}}
 @keyframes fundo{0%,100%{background:rgba(11,94,58,.92)}50%{background:rgba(212,98,27,.92)}}
@@ -104,7 +107,8 @@ h2 small{float:right;font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-w
 .note small{display:block;font-size:.75em;opacity:.7;margin-top:.3em}
 footer{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:.3em 2em .7em;font-size:.95em;color:#587166}
 footer i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;vertical-align:-.1em;margin-right:.35em}
-footer .lg{margin-right:1.6em}
+footer .lg{margin-right:1.6em;white-space:nowrap}
+footer .som,footer #upd{white-space:nowrap}
 footer .sp{-webkit-flex:1;flex:1}
 .lgpd{font-size:.85em;color:#587166;margin-right:1.4em;white-space:nowrap}
 .lgpd svg{vertical-align:-.12em;margin-right:.25em}
@@ -130,7 +134,7 @@ footer .sp{-webkit-flex:1;flex:1}
 </main>
 <footer>
   <span class="lg"><i style="background:#0f7d47"></i>Internação</span><span class="lg"><i style="background:#1b67ad"></i>Consulta</span><span class="lg"><i style="background:#86398f"></i>Reunião</span><span class="lg"><i style="background:#d4621b"></i>Hospital Dia</span><span class="lg"><i style="background:#5f6f68"></i>Outro</span>
-  <span class="sp"></span><span class="lgpd"><svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="#587166"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="#587166" stroke-width="1.6"/></svg> Dados protegidos (LGPD): acesso restrito a contas do Hospital Napoleão Laureano.</span><span class="som" id="som" style="display:none">Aperte OK no controle para ativar o som dos lembretes</span><span id="st"></span><span id="upd"></span>
+  <span class="sp"></span><span class="lgpd"><svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="#587166"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="#587166" stroke-width="1.6"/></svg> Dados protegidos (LGPD): acesso restrito a contas do Hospital Napoleão Laureano.</span><span class="som" id="som" style="display:none">Aperte OK para ativar o som</span><span id="st"></span><span id="upd"></span>
 </footer>
 <div id="alarm"><div class="ab"><div class="al" id="aal"></div><div class="at F" id="aat"></div><div class="ah">Aperte OK no controle para fechar</div></div></div>
 </div>
@@ -251,9 +255,7 @@ function alarmAt(no,now){if(!no.hr)return null;var d=new Date(now.getTime());d.s
 function ringing(no,now){var t=alarmAt(no,now);return !!t&&now>=t&&now-t<10*60000}
 function tocar(){if(!SND)return;try{SND.currentTime=0;var p=SND.play();if(p&&p["catch"])p["catch"](function(){})}catch(e){}}
 function fechar(){$("alarm").style.display="none";for(var i=0;i<ATMR.length;i++)clearTimeout(ATMR[i]);ATMR=[]}
-function disparar(no){$("aal").innerHTML="Lembrete · "+no.hr;$("aat").innerHTML=esc(no.t).replace(/\n/g,"<br>");
-  $("alarm").style.display="-webkit-flex";$("alarm").style.display="flex";
-  tocar();ATMR.push(setTimeout(tocar,4000));ATMR.push(setTimeout(tocar,8000));ATMR.push(setTimeout(fechar,90000))}
+function disparar(no){if(SND){try{SND.volume=.5}catch(e){}}tocar()}
 function checarAlarmes(){var now=new Date(),tem=false;
   for(var i=0;i<NOTES.length;i++){var no=NOTES[i];if(no.hr)tem=true;var t=alarmAt(no,now);if(!t)continue;
     var k=key(now)+"|"+no.hr+"|"+no.t;if(now>=t&&now-t<10*60000&&!FIRED[k]){FIRED[k]=1;try{localStorage.setItem("tmoAlarmes",JSON.stringify(FIRED))}catch(e){}disparar(no);render()}}
