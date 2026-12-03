@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<title>Jornada TMO</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Atkinson+Hyperlegible:400,700|Outfit:500,600,700&display=swap">
+<style>
+/* Versão para navegadores de TV: só flexbox, sem variáveis CSS, JavaScript ES5. */
+*{-webkit-box-sizing:border-box;box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:#eef4f0;color:#10261c;font-family:"Atkinson Hyperlegible",Arial,Helvetica,sans-serif;font-size:1em;line-height:1.3;overflow:hidden}
+.F{font-family:Outfit,"Atkinson Hyperlegible",Arial,sans-serif}
+#app{height:100%;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+header{background:#fff;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:.8em 2em;border-bottom:.35em solid #179156}
+.logo img{height:4.6em;display:block}
+.logo.h img{height:4em}
+.ttl{-webkit-flex:1;flex:1;padding:0 1.6em}
+h1{font-size:2.3em;font-weight:700;line-height:1.05;color:#0b5e3a}
+.ttl p{font-size:1.15em;color:#587166;margin-top:.25em}
+.clk{text-align:right;padding-right:1.6em}
+.clk b{display:block;font-size:3.6em;font-weight:600;line-height:1}
+.clk span{font-size:1.1em;color:#587166}
+.next{background:#0b5e3a;color:#fff;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:.75em 2em}
+.next .lab{font-size:1em;opacity:.85;margin-right:2em;white-space:nowrap}
+.nx{-webkit-flex:1;flex:1;font-size:1.55em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nx .h{font-weight:700;font-size:1.35em;margin-right:.5em}
+.nx .in{background:#fff;color:#0b5e3a;border-radius:2em;padding:.1em .7em;font-size:.72em;font-weight:700;margin-left:.6em;vertical-align:.15em}
+.kp{display:-webkit-flex;display:flex;margin-left:1.5em}
+.kp div{font-size:1em;margin-left:1.6em;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.kp strong{font-size:2em;line-height:1;margin-right:.4em}
+main{-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex;padding:1.2em 2em .6em}
+section{min-height:0;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column}
+#sa{-webkit-flex:2;flex:2;margin-right:1.4em;min-width:0}
+#sp{-webkit-flex:1;flex:1;min-width:0}
+h2{font-size:1.55em;font-weight:600;margin-bottom:.4em}
+h2 small{float:right;font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-weight:400;font-size:.68em;color:#587166;margin-top:.45em}
+.week{-webkit-flex:1;flex:1;min-height:0;display:-webkit-flex;display:flex}
+.day{-webkit-flex:1;flex:1;min-width:0;margin-right:.7em;background:#fff;border:1px solid #d5e4da;border-radius:.8em;display:-webkit-flex;display:flex;-webkit-flex-direction:column;flex-direction:column;overflow:hidden}
+.day:last-child{margin-right:0}
+.day .dh{padding:.6em .8em;font-size:1.3em;font-weight:700;border-bottom:1px solid #d5e4da}
+.day .dh span{float:right;font-weight:500;font-size:.85em;color:#587166;margin-top:.1em}
+.day.today{border:.2em solid #179156;background:#f2fbf5}
+.day.today .dh{background:#179156;color:#fff;border-color:#179156}
+.day.today .dh span{color:#fff}
+.day.past{opacity:.55}
+.evs{-webkit-flex:1;flex:1;min-height:0;overflow:hidden;padding:.5em}
+.ev{background:#eef4f0;border-radius:.5em;padding:.45em .6em .5em;border-left:.4em solid #5f6f68;margin-bottom:.5em}
+.ev.int{border-left-color:#0f7d47}.ev.con{border-left-color:#1b67ad}.ev.reu{border-left-color:#86398f}
+.ev .h{font-weight:700;font-size:1.3em;margin-right:.35em}
+.ev .t{font-size:.9em;font-weight:700;color:#5f6f68}
+.ev.int .t{color:#0f7d47}.ev.con .t{color:#1b67ad}.ev.reu .t{color:#86398f}
+.ev.hd{border-left-color:#d4621b;background:#fdeee3}.ev.hd .t{color:#b8500f;font-size:1em}
+.ev .tm{font-size:.85em;color:#8a4a1c;margin-top:.15em}
+.ev .cl{display:inline-block;margin-top:.3em;background:#d4621b;color:#fff;font-weight:700;font-size:.9em;border-radius:2em;padding:.08em .6em}
+.note .al{display:block;font-size:.75em;font-weight:700;margin-top:.3em}
+.note.ring{-webkit-animation:pisca 1s infinite;animation:pisca 1s infinite;box-shadow:0 0 0 .25em #d4621b}
+@-webkit-keyframes pisca{0%,100%{-webkit-transform:scale(1)}50%{-webkit-transform:scale(1.06);background:#ffd27a}}
+@keyframes pisca{0%,100%{transform:scale(1)}50%{transform:scale(1.06);background:#ffd27a}}
+#alarm{position:fixed;top:0;left:0;right:0;bottom:0;z-index:20;display:none;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;background:rgba(11,94,58,.92);-webkit-animation:fundo 1.2s infinite;animation:fundo 1.2s infinite}
+@-webkit-keyframes fundo{0%,100%{background:rgba(11,94,58,.92)}50%{background:rgba(212,98,27,.92)}}
+@keyframes fundo{0%,100%{background:rgba(11,94,58,.92)}50%{background:rgba(212,98,27,.92)}}
+#alarm .ab{background:#fff4a8;color:#2d2a12;border-radius:.4em;padding:1.6em 2.4em;max-width:70%;text-align:center;box-shadow:0 .6em 2em rgba(0,0,0,.35)}
+#alarm .al{font-size:1.6em;font-weight:700;color:#b8500f}
+#alarm .at{font-size:3em;font-weight:700;line-height:1.15;margin:.3em 0}
+#alarm .ah{font-size:1.1em;opacity:.7}
+.som{background:#fdeee3;color:#b8500f;font-weight:700;border-radius:2em;padding:.1em .7em;margin-right:1em}
+.ev .x{font-size:1.1em;line-height:1.2;margin-top:.1em}
+.ev .l{font-size:.95em;color:#587166;margin-top:.1em}
+.ev.done{opacity:.45}
+.ev.now{background:#e3f3e9;border:.15em solid #179156;border-left:.4em solid #179156}
+.ag{background:#179156;color:#fff;border-radius:2em;padding:0 .5em;font-size:.85em;font-weight:700;float:right;margin-top:.25em}
+.none{color:#587166;text-align:center;padding:1.4em .4em;font-size:1.05em}
+.pts{-webkit-flex:1;flex:1;min-height:0;overflow:hidden}
+.tot{display:-webkit-flex;display:flex;margin-bottom:.5em}
+.tot div{-webkit-flex:1;flex:1;border-radius:.8em;padding:.4em .8em;font-size:1em;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.tot div:first-child{margin-right:.7em;background:#179156;color:#fff}
+.tot div.qp{background:#fff1d9;color:#a35a00}
+.tot strong{font-size:2.1em;line-height:1;margin-right:.3em}
+.grp{font-size:1em;font-weight:700;color:#587166;margin:.4em 0 .35em}
+.pt{background:#fff;border:1px solid #d5e4da;border-radius:.7em;padding:.4em .75em;margin-bottom:.45em}
+.pt .r{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center}
+.pt .r{-webkit-flex-wrap:wrap;flex-wrap:wrap}
+.pt .r .m{-webkit-flex:1 1 55%;flex:1 1 55%}
+.pt .ini{width:100%;white-space:normal!important;margin:0 0 .1em!important;line-height:1.1;font-size:1.25em;font-weight:700;color:#0b5e3a;margin-right:.55em;white-space:nowrap}
+.pt.qp .ini{color:#a35a00}
+.pt .m{-webkit-flex:1;flex:1;min-width:0;font-size:.9em;color:#587166;line-height:1.25}
+.pt .m b{color:#10261c}
+.pt .pv{text-align:right;margin-left:.6em;white-space:nowrap}
+.pt .pv b{display:block;font-size:1.1em}
+.pt .pv span{font-size:.8em;color:#587166}
+.pt .pv.soon b{color:#179156}
+.pe{margin-top:.3em}
+.pe em{font-style:normal;font-weight:700;color:#a35a00;font-size:.85em;margin-right:.35em}
+.pe span{display:inline-block;background:#fff1d9;color:#a35a00;border-radius:2em;padding:.08em .55em;font-size:.85em;font-weight:700;margin:0 .3em .3em 0}
+.okl{font-size:.9em;color:#179156;font-weight:700;margin-top:.15em}
+#sp .pts{-webkit-flex:1;flex:1}
+.nh{margin-top:.5em}
+.notes{max-height:38%;overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:.2em .1em 0}
+.note{width:48%;margin:0 4% .6em 0;padding:.6em .75em .7em;font-size:1.05em;line-height:1.25;color:#2d2a12;background:#fff4a8;border-radius:.15em .15em .9em .15em;box-shadow:0 .15em .35em rgba(0,0,0,.14);-webkit-transform:rotate(-1deg);transform:rotate(-1deg)}
+.note:nth-child(2n){margin-right:0;-webkit-transform:rotate(1deg);transform:rotate(1deg)}
+.note.verde{background:#d4f2dc;color:#0d3b22}.note.azul{background:#d6e8fb;color:#0e2f52}.note.rosa{background:#fbdbe6;color:#5a1830}
+.note small{display:block;font-size:.75em;opacity:.7;margin-top:.3em}
+footer{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:.3em 2em .7em;font-size:.95em;color:#587166}
+footer i{display:inline-block;width:.9em;height:.9em;border-radius:.2em;vertical-align:-.1em;margin-right:.35em}
+footer .lg{margin-right:1.6em}
+footer .sp{-webkit-flex:1;flex:1}
+.ex{background:#fff1d9;color:#a35a00;font-weight:700;border-radius:2em;padding:.1em .7em;margin-right:1em}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <div class="logo"><img src="https://jnetobrilhante.github.io/painel-tmo/logo-tmo.png" alt="TMO – Unidade de Transplante de Medula Óssea"></div>
+  <div class="ttl"><h1 class="F">Jornada TMO</h1><p>Cada passo do transplante, acompanhado de perto</p></div>
+  <div class="clk F"><b id="clock">--:--</b><span id="date"></span></div>
+  <div class="logo h"><img src="https://jnetobrilhante.github.io/painel-tmo/logo-hnl.png" alt="Hospital Napoleão Laureano"></div>
+</header>
+<div class="next">
+  <div class="lab">A seguir</div>
+  <div class="nx" id="nx"></div>
+  <div class="kp F" id="kp"></div>
+</div>
+<main>
+  <section id="sa"><h2 class="F">Agenda da semana <small id="wr"></small></h2><div class="week" id="week"></div></section>
+  <section id="sp"><h2 class="F">Pacientes para TMO <small>prontos e quase prontos</small></h2><div class="pts" id="pts"></div><h2 class="F nh" id="nh">Lembretes</h2><div class="notes" id="notes"></div></section>
+</main>
+<footer>
+  <span class="lg"><i style="background:#0f7d47"></i>Internação</span><span class="lg"><i style="background:#1b67ad"></i>Consulta</span><span class="lg"><i style="background:#86398f"></i>Reunião</span><span class="lg"><i style="background:#d4621b"></i>Hospital Dia</span><span class="lg"><i style="background:#5f6f68"></i>Outro</span>
+  <span class="sp"></span><span class="som" id="som" style="display:none">Aperte OK no controle para ativar o som dos lembretes</span><span id="st"></span><span id="upd"></span>
+</footer>
+<div id="alarm"><div class="ab"><div class="al" id="aal"></div><div class="at F" id="aat"></div><div class="ah">Aperte OK no controle para fechar</div></div></div>
+</div>
+<script>
+var SHEET_ID="1azR2sSOiCPhjr3b8SmaV0cHnNt_pfKTAw97nSxsf0cw";
+var PAGE_VER="apps";
+var EXEMPLO={agenda:[],pac:[]};
+</script>
+<script>
+(function(){
+var DL=["Domingo","Segunda","Terça","Quarta","Quinta","Sexta","Sábado"],DA=["dom","seg","ter","qua","qui","sex","sáb"];
+var MES=["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+var S=null,SRC="",LAST="",NOTES=[];
+function $(id){return document.getElementById(id)}
+function p2(n){return(n<10?"0":"")+n}
+function key(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function dm(d){return p2(d.getDate())+"/"+p2(d.getMonth()+1)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function norm(s){s=String(s||"").toLowerCase();var a="áàâãäéèêëíìîïóòôõöúùûüç",b="aaaaaeeeeiiiiooooouuuuc",o="";for(var i=0;i<s.length;i++){var k=a.indexOf(s.charAt(i));o+=k<0?s.charAt(i):b.charAt(k)}return o.replace(/^\s+|\s+$/g,"")}
+function tipo(t){t=norm(t);if(t.indexOf("intern")===0)return["int","Internação"];if(t.indexOf("consul")===0)return["con","Consulta"];if(t.indexOf("reuni")===0)return["reu","Reunião"];if(t.indexOf("hospital")===0||t==="hd")return["hd","Hospital Dia"];return["","Outro"]}
+/* células da planilha: datas e horas podem vir como texto ou como Date(...) */
+function toDate(c){if(!c||c.v==null||c.v==="")return null;var v=c.v,m;
+  if(typeof v==="string"&&(m=/^Date\((\d+),(\d+),(\d+)/.exec(v)))return new Date(+m[1],+m[2],+m[3]);
+  var s=String(c.f||v);if((m=/^(\d\d?)\/(\d\d?)\/(\d{4})/.exec(s)))return new Date(+m[3],m[2]-1,+m[1]);
+  if((m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s)))return new Date(+m[1],m[2]-1,+m[3]);return null}
+function toHora(c){if(!c||c.v==null)return"";var v=c.v,m;
+  if(typeof v==="string"&&(m=/^Date\(\d+,\d+,\d+,(\d+),(\d+)/.exec(v)))return p2(+m[1])+":"+p2(+m[2]);
+  if(typeof v==="number"&&v<1){var mi=Math.round(v*1440);return p2(Math.floor(mi/60))+":"+p2(mi%60)}
+  m=/(\d\d?)[:h](\d\d)/.exec(String(c.f||v));return m?p2(+m[1])+":"+m[2]:String(c.f||v)}
+function txt(c){return c&&c.v!=null?String(c.f!=null&&typeof c.v!=="string"?c.f:c.v):""}
+/* "Todo dia" = segunda a sexta a partir da data; "Toda semana" (ou "Sim") = mesmo dia da semana */
+function rep(v){v=norm(v);if(v.indexOf("todo")===0||v.indexOf("diari")===0)return"d";if(v.indexOf("toda")===0||v.indexOf("sem")===0||v.indexOf("s")===0)return"w";return""}
+/* se alguém escrever o nome inteiro, o painel mostra só as iniciais (LGPD) */
+function sigla(n){n=String(n).replace(/^\s+|\s+$/g,"");if(n.indexOf(" ")<0)return n;var w=n.split(/\s+/),o="";for(var i=0;i<w.length;i++){var c=w[i].charAt(0);if(/^(da|de|do|das|dos|e)$/i.test(w[i]))continue;o+=c.toUpperCase()+"."}return o}
+function fromSheet(ag,pc){
+  var A=[],P=[],i,r;
+  for(i=0;i<ag.length;i++){r=ag[i].c||[];var d=toDate(r[0]),x=txt(r[3]);if(!d||!x)continue;
+    A.push({d:d,h:toHora(r[1]),t:txt(r[2]),x:x,l:txt(r[4]),r:rep(txt(r[5])),tm:txt(r[6])})}
+  for(i=0;i<pc.length;i++){r=pc[i].c||[];var ini=txt(r[1]);if(!ini)continue;
+    var pe=txt(r[6]).split(";"),pp=[];for(var j=0;j<pe.length;j++){var q=pe[j].replace(/^\s+|\s+$/g,"");if(q)pp.push(q)}
+    P.push({s:norm(txt(r[0]))==="pronto",i:ini,p:txt(r[2]),dx:txt(r[3]),tm:txt(r[4]),pv:toDate(r[5]),pvt:txt(r[5]),pe:pp})}
+  return{agenda:A,pac:P}}
+function fromNotes(rows){var o=[];for(var i=0;i<rows.length;i++){var r=rows[i].c||[],t=txt(r[0]);if(!t)continue;var hr=toHora(r[3]);o.push({t:t,c:norm(txt(r[1])),ate:toDate(r[2]),hr:/^\d\d:\d\d$/.test(hr)?hr:"",ad:toDate(r[4])})}return o}
+function fromExemplo(){var A=[],P=[],i,e;
+  for(i=0;i<EXEMPLO.agenda.length;i++){e=EXEMPLO.agenda[i];var q=e.d.split("-");A.push({d:new Date(+q[0],q[1]-1,+q[2]),h:e.h,t:e.t,x:e.x,l:e.l,r:e.r?"w":""})}
+  for(i=0;i<EXEMPLO.pac.length;i++){e=EXEMPLO.pac[i];var v=e.pv?e.pv.split("-"):null;P.push({s:e.s==="pronto",i:e.i,p:e.p,dx:e.dx,tm:e.tm,pv:v?new Date(+v[0],v[1]-1,+v[2]):null,pe:e.pe})}
+  return{agenda:A,pac:P}}
+/* leitura da planilha por JSONP (funciona em navegadores antigos, sem CORS) */
+var got={},timer=null;
+function load(){try{google.script.run.withSuccessHandler(function(d){
+    var w=function(rows){var o=[];for(var i=0;i<rows.length;i++){var c=[];for(var j=0;j<rows[i].length;j++)c.push({v:rows[i][j]});o.push({c:c})}return o};
+    S=fromSheet(w(d.a||[]),w(d.p||[]));NOTES=fromNotes(w(d.l||[]));SRC="planilha";var n=new Date();LAST=p2(n.getHours())+":"+p2(n.getMinutes());render();checarAlarmes()
+  }).withFailureHandler(fail).getData()}catch(e){fail()}}
+function add(sh,cb,n){var s=document.createElement("script");
+  s.src="https://docs.google.com/spreadsheets/d/"+SHEET_ID+"/gviz/tq?tqx=out:json;responseHandler:"+cb+"&headers=1&sheet="+encodeURIComponent(sh)+"&_="+n;
+  s.onerror=fail;document.getElementsByTagName("head")[0].appendChild(s);setTimeout(function(){if(s.parentNode)s.parentNode.removeChild(s)},30000)}
+function done(){if(!got.a||!got.p)return;clearTimeout(timer);
+  if(got.a.status==="error"||got.p.status==="error")return fail();
+  S=fromSheet(got.a.table.rows||[],got.p.table.rows||[]);SRC="planilha";var n=new Date();LAST=p2(n.getHours())+":"+p2(n.getMinutes());render()}
+function fail(){if(!S){S={agenda:[],pac:[]};SRC="offline"}else SRC="offline";render()}
+function monday(now){var d=new Date(now.getTime());d.setHours(0,0,0,0);var w=d.getDay();d.setDate(d.getDate()+(w===0?1:w===6?2:1-w));return d}
+function evsOn(day){var k=key(day),w=day.getDay(),o=[];
+  for(var i=0;i<S.agenda.length;i++){var e=S.agenda[i];if(e.r==="d"?(key(e.d)<=k):e.r?(e.d.getDay()===w&&key(e.d)<=k):key(e.d)===k)o.push(e)}
+  o.sort(function(a,b){return a.h<b.h?-1:a.h>b.h?1:0});return o}
+/* Hospital Dia: tipo de TMO e coletas de rotina dos alogênicos (seg: CMV e CSA; qui: CSA) */
+function hdExtra(e,d){if(tipo(e.t)[0]!=="hd"||!e.tm)return"";var a=norm(e.tm),o='<div class="tm">'+esc(e.tm)+'</div>';
+  if(a.indexOf("alog")===0){var w=d.getDay(),c=w===1?"CMV e CSA":w===4?"CSA":"";if(c)o+='<div class="cl">Coleta: '+c+'</div>'}return o}
+function at(day,h){var d=new Date(day.getTime()),m=/^(\d\d?):(\d\d)/.exec(h||"");if(m)d.setHours(+m[1],+m[2]);return d}
+function fmtIn(ms){var m=Math.round(ms/60000);if(m<1)return"agora";if(m<60)return"em "+m+" min";var h=Math.floor(m/60),r=m%60;return"em "+h+" h"+(r?" "+r+" min":"")}
+function render(){
+  var now=new Date(),hm=p2(now.getHours())+":"+p2(now.getMinutes()),hoje=key(now);
+  $("clock").innerHTML=hm;$("date").innerHTML=DL[now.getDay()]+", "+now.getDate()+" de "+MES[now.getMonth()];
+  if(!S)return;
+  var m=monday(now),h="",cnt={int:0,con:0,reu:0},next=null,i;
+  for(i=0;i<5;i++){
+    var d=new Date(m.getTime());d.setDate(m.getDate()+i);var k=key(d),isT=k===hoje,past=k<hoje,evs=evsOn(d);
+    h+='<div class="day'+(isT?" today":"")+(past?" past":"")+'"><div class="dh F">'+DL[d.getDay()]+'<span>'+dm(d)+'</span></div><div class="evs">';
+    if(!evs.length)h+='<div class="none">Sem compromissos</div>';
+    for(var j=0;j<evs.length;j++){var e=evs[j],t=tipo(e.t);if(t[0])cnt[t[0]]++;
+      var semH=!/^\d\d?:\d\d/.test(e.h||""),st=at(d,e.h),en=new Date(st.getTime()+3600000),cls=past?" done":semH?"":(now>=en?" done":(now>=st?" now":""));
+      if(!next&&!semH&&st>now)next={e:e,st:st,d:d};
+      h+='<div class="ev '+t[0]+cls+'">'+(cls===" now"?'<span class="ag">agora</span>':"")+''+(semH?"":'<span class="h F">'+esc(e.h)+'</span>')+'<span class="t">'+t[1]+'</span><div class="x">'+esc(e.x)+'</div>'+(e.l?'<div class="l">'+esc(e.l)+'</div>':"")+hdExtra(e,d)+'</div>'}
+    h+='</div></div>'}
+  $("week").innerHTML=h;
+  var f=new Date(m.getTime());f.setDate(m.getDate()+4);$("wr").innerHTML=dm(m)+" a "+dm(f);
+  if(next){var same=key(next.d)===hoje;
+    $("nx").innerHTML='<span class="h F">'+esc(next.e.h)+'</span>'+esc(next.e.x)+(next.e.l?" · "+esc(next.e.l):"")+'<span class="in">'+(same?fmtIn(next.st-now):DL[next.d.getDay()])+'</span>'}
+  else $("nx").innerHTML="Sem mais compromissos nesta semana";
+  $("kp").innerHTML='<div><strong>'+cnt.int+'</strong>Internações<br>na semana</div><div><strong>'+cnt.con+'</strong>Consultas<br>na semana</div><div><strong>'+cnt.reu+'</strong>Reuniões<br>na semana</div>';
+  var pr=[],qp=[];for(i=0;i<S.pac.length;i++)(S.pac[i].s?pr:qp).push(S.pac[i]);
+  function bypv(a,b){var x=a.pv?a.pv.getTime():9e15,y=b.pv?b.pv.getTime():9e15;return x-y}pr.sort(bypv);qp.sort(bypv);
+  var t0=new Date(now.getTime());t0.setHours(0,0,0,0);
+  function card(x,ok){var pv='<div class="pv"><b class="F">'+(x.pvt?esc(x.pvt):"a definir")+'</b><span>previsão</span></div>';
+    if(x.pv){var n=Math.round((x.pv-t0)/864e5);pv='<div class="pv'+(n<=3&&n>=0?" soon":"")+'"><b class="F">'+dm(x.pv)+' '+DA[x.pv.getDay()]+'</b><span>'+(n===0?"hoje":n===1?"amanhã":n===-1?"ontem":n<0?"há "+(-n)+" dias":"em "+n+" dias")+'</span></div>'}
+    var s='<div class="pt'+(ok?"":" qp")+'"><div class="r"><span class="ini F">'+esc(x.i)+'</span><div class="m"><b>'+esc(x.tm)+'</b>'+(x.dx?" · "+esc(x.dx):"")+(x.p?"<br>Prontuário "+esc(x.p):"")+(ok&&!x.pe.length?'<div class="okl">Liberado para internação</div>':"")+'</div>'+pv+'</div>';
+    if(x.pe.length){s+='<div class="pe">'+(ok?'<em>Pendente:</em>':"");for(var j=0;j<x.pe.length;j++)s+='<span>'+esc(x.pe[j])+'</span>';s+='</div>'}
+    return s+'</div>'}
+  var o='<div class="tot F"><div><strong>'+pr.length+'</strong>'+(pr.length===1?"pronto":"prontos")+'</div><div class="qp"><strong>'+qp.length+'</strong>quase '+(qp.length===1?"pronto":"prontos")+'</div></div>';
+  if(pr.length){o+='<div class="grp">Prontos</div>';for(i=0;i<pr.length;i++)o+=card(pr[i],1)}
+  if(qp.length){o+='<div class="grp">Quase prontos · pendências</div>';for(i=0;i<qp.length;i++)o+=card(qp[i],0)}
+  if(!S.pac.length)o+='<div class="none">Nenhum paciente cadastrado</div>';
+  $("pts").innerHTML=o;
+  var nt="",vis=0;for(i=0;i<NOTES.length;i++){var no=NOTES[i];if(no.ate&&key(no.ate)<hoje)continue;vis++;
+    var cc=no.c.indexOf("verde")===0?" verde":no.c.indexOf("azul")===0?" azul":no.c.indexOf("rosa")===0?" rosa":"";
+    nt+='<div class="note'+cc+(ringing(no,now)?" ring":"")+'">'+esc(no.t).replace(/\n/g,"<br>")+(no.hr?'<span class="al">Alarme '+no.hr+(no.ad?' · '+dm(no.ad):"")+'</span>':"")+(no.ate?'<small>até '+dm(no.ate)+'</small>':"")+'</div>'}
+  $("notes").innerHTML=nt;$("notes").style.display=vis?"":"none";$("nh").style.display=vis?"":"none";
+  $("st").innerHTML=SRC==="exemplo"?'<span class="ex">Dados de exemplo</span>':SRC==="offline"?'<span class="ex">Sem conexão com a planilha</span>':"";
+  $("upd").innerHTML=LAST?"Planilha lida às "+LAST:"";
+if(typeof keepScroll==="function")keepScroll();
+}
+/* alarmes dos lembretes: som + aviso piscando */
+var SND=null,UNL=false,FIRED={},ATMR=[];
+try{FIRED=JSON.parse(localStorage.getItem("tmoAlarmes")||"{}")||{}}catch(e){FIRED={}}
+try{SND=new Audio("https://jnetobrilhante.github.io/painel-tmo/chime.wav")}catch(e){}
+function alarmAt(no,now){if(!no.hr)return null;var d=new Date(now.getTime());d.setHours(0,0,0,0);
+  if(no.ad){if(key(no.ad)!==key(now))return null}else{var w=now.getDay();if(w===0||w===6)return null}
+  if(no.ate&&key(no.ate)<key(now))return null;return at(d,no.hr)}
+function ringing(no,now){var t=alarmAt(no,now);return !!t&&now>=t&&now-t<10*60000}
+function tocar(){if(!SND)return;try{SND.currentTime=0;var p=SND.play();if(p&&p["catch"])p["catch"](function(){})}catch(e){}}
+function fechar(){$("alarm").style.display="none";for(var i=0;i<ATMR.length;i++)clearTimeout(ATMR[i]);ATMR=[]}
+function disparar(no){$("aal").innerHTML="Lembrete · "+no.hr;$("aat").innerHTML=esc(no.t).replace(/\n/g,"<br>");
+  $("alarm").style.display="-webkit-flex";$("alarm").style.display="flex";
+  tocar();ATMR.push(setTimeout(tocar,4000));ATMR.push(setTimeout(tocar,8000));ATMR.push(setTimeout(fechar,90000))}
+function checarAlarmes(){var now=new Date(),tem=false;
+  for(var i=0;i<NOTES.length;i++){var no=NOTES[i];if(no.hr)tem=true;var t=alarmAt(no,now);if(!t)continue;
+    var k=key(now)+"|"+no.hr+"|"+no.t;if(now>=t&&now-t<10*60000&&!FIRED[k]){FIRED[k]=1;try{localStorage.setItem("tmoAlarmes",JSON.stringify(FIRED))}catch(e){}disparar(no);render()}}
+  $("som").style.display=(tem&&!UNL&&SND)?"":"none"}
+function destravar(){if(!UNL&&SND){UNL=true;try{SND.volume=0;var p=SND.play();var v=function(){try{SND.pause();SND.currentTime=0;SND.volume=1}catch(e){}};if(p&&p.then)p.then(v,v);else setTimeout(v,50)}catch(e){}$("som").style.display="none"}fechar()}
+document.onkeydown=destravar;document.onclick=destravar;
+setInterval(checarAlarmes,5000);
+/* tamanho da letra acompanha a tela da TV */
+function fit(){var w=window.innerWidth||document.documentElement.clientWidth,h=window.innerHeight||document.documentElement.clientHeight;
+  document.body.style.fontSize=Math.max(8,Math.min(w/100,h/56.25))+"px"}
+/* rolagem automática lenta quando uma coluna não cabe */
+var SC=[];
+function keepScroll(){var els=document.querySelectorAll(".evs,.pts,.notes");for(var i=0;i<els.length;i++)if(SC[i])els[i].scrollTop=SC[i].y}
+setInterval(function(){var els=document.querySelectorAll(".evs,.pts,.notes");for(var i=0;i<els.length;i++){var el=els[i],s=SC[i]||(SC[i]={y:0,w:120}),max=el.scrollHeight-el.clientHeight;
+  if(max<=2){el.scrollTop=0;continue}if(s.w>0){s.w--;continue}s.y++;el.scrollTop=s.y;if(s.y>=max){s.y=0;s.w=160;(function(e){setTimeout(function(){e.scrollTop=0},3000)})(el)}}},50);
+/* se uma versão nova do painel for publicada, recarrega sozinho */
+function checkVer(){try{var x=new XMLHttpRequest();x.open("GET","version.txt?_="+(+new Date()),true);
+  x.onreadystatechange=function(){if(x.readyState===4&&x.status===200){var v=x.responseText.replace(/\s+/g,"");if(v&&v!==PAGE_VER)location.reload(true)}};x.send()}catch(e){}}
+
+window.onresize=fit;fit();render();load();
+setInterval(render,20000);setInterval(load,60000);
+
+})();
+</script>
+</body>
+</html>
