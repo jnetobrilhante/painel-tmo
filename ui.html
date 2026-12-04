@@ -51,7 +51,8 @@ h2 small{float:right;font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-w
 .ev .h{font-weight:700;font-size:1.3em;margin-right:.35em}
 .ev .t{font-size:.9em;font-weight:700;color:#5f6f68}
 .ev.int .t{color:#0f7d47}.ev.con .t{color:#1b67ad}.ev.reu .t{color:#86398f}
-.ev.hd{border-left-color:#d4621b;background:#fdeee3}.ev.hd .t{color:#b8500f;font-size:1em}
+.ev.hd{border-left-color:#d4621b;background:#fdeee3}
+.ev.cph{border-left-color:#b42335;background:#fbe9ec}.ev.cph .t{color:#a01f30}.ev.hd .t{color:#b8500f;font-size:1em}
 .ev .tm{font-size:.85em;color:#8a4a1c;margin-top:.15em}
 .ev .cl{display:inline-block;margin-top:.3em;background:#d4621b;color:#fff;font-weight:700;font-size:.9em;border-radius:2em;padding:.08em .6em}
 .note .al{display:block;font-size:.75em;font-weight:700;margin-top:.3em}
@@ -133,7 +134,7 @@ footer .sp{-webkit-flex:1;flex:1}
   <section id="sp"><h2 class="F">Pacientes para TMO <small>prontos e quase prontos</small></h2><div class="pts" id="pts"></div><h2 class="F nh" id="nh">Lembretes</h2><div class="notes" id="notes"></div></section>
 </main>
 <footer>
-  <span class="lg"><i style="background:#0f7d47"></i>Internação</span><span class="lg"><i style="background:#1b67ad"></i>Consulta</span><span class="lg"><i style="background:#86398f"></i>Reunião</span><span class="lg"><i style="background:#d4621b"></i>Hospital Dia</span><span class="lg"><i style="background:#5f6f68"></i>Outro</span>
+  <span class="lg"><i style="background:#0f7d47"></i>Internação</span><span class="lg"><i style="background:#1b67ad"></i>Consulta</span><span class="lg"><i style="background:#86398f"></i>Reunião</span><span class="lg"><i style="background:#d4621b"></i>Hospital Dia</span><span class="lg"><i style="background:#b42335"></i>Coleta de CPH</span><span class="lg"><i style="background:#5f6f68"></i>Outro</span>
   <span class="sp"></span><span class="lgpd"><svg viewBox="0 0 16 16" width="1em" height="1em" aria-hidden="true"><rect x="3" y="7" width="10" height="8" rx="1.5" fill="#587166"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="#587166" stroke-width="1.6"/></svg> Dados protegidos (LGPD): acesso restrito a contas do Hospital Napoleão Laureano.</span><span class="som" id="som" style="display:none">Aperte OK para ativar o som</span><span id="st"></span><span id="upd"></span>
 </footer>
 <div id="alarm"><div class="ab"><div class="al" id="aal"></div><div class="at F" id="aat"></div><div class="ah">Aperte OK no controle para fechar</div></div></div>
@@ -154,7 +155,7 @@ function key(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()
 function dm(d){return p2(d.getDate())+"/"+p2(d.getMonth()+1)}
 function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
 function norm(s){s=String(s||"").toLowerCase();var a="áàâãäéèêëíìîïóòôõöúùûüç",b="aaaaaeeeeiiiiooooouuuuc",o="";for(var i=0;i<s.length;i++){var k=a.indexOf(s.charAt(i));o+=k<0?s.charAt(i):b.charAt(k)}return o.replace(/^\s+|\s+$/g,"")}
-function tipo(t){t=norm(t);if(t.indexOf("intern")===0)return["int","Internação"];if(t.indexOf("consul")===0)return["con","Consulta"];if(t.indexOf("reuni")===0)return["reu","Reunião"];if(t.indexOf("hospital")===0||t==="hd")return["hd","Hospital Dia"];return["","Outro"]}
+function tipo(t){var o=String(t||"").replace(/^\s+|\s+$/g,"");t=norm(t);if(t.indexOf("coleta")===0)return["cph",o];if(t.indexOf("intern")===0)return["int","Internação"];if(t.indexOf("consul")===0)return["con","Consulta"];if(t.indexOf("reuni")===0)return["reu","Reunião"];if(t.indexOf("hospital")===0||t==="hd")return["hd","Hospital Dia"];return["",o||"Outro"]}
 /* células da planilha: datas e horas podem vir como texto ou como Date(...) */
 function toDate(c){if(!c||c.v==null||c.v==="")return null;var v=c.v,m;
   if(typeof v==="string"&&(m=/^Date\((\d+),(\d+),(\d+)/.exec(v)))return new Date(+m[1],+m[2],+m[3]);
@@ -212,7 +213,7 @@ function render(){
   var now=new Date(),hm=p2(now.getHours())+":"+p2(now.getMinutes()),hoje=key(now);
   $("clock").innerHTML=hm;$("date").innerHTML=DL[now.getDay()]+", "+now.getDate()+" de "+MES[now.getMonth()];
   if(!S)return;
-  var m=monday(now),h="",cnt={int:0,con:0,reu:0},next=null,i;
+  var m=monday(now),h="",cnt={int:0,con:0,reu:0,hd:0,cph:0},next=null,i;
   for(i=0;i<5;i++){
     var d=new Date(m.getTime());d.setDate(m.getDate()+i);var k=key(d),isT=k===hoje,past=k<hoje,evs=evsOn(d);
     h+='<div class="day'+(isT?" today":"")+(past?" past":"")+'"><div class="dh F">'+DL[d.getDay()]+'<span>'+dm(d)+'</span></div><div class="evs">';
