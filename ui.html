@@ -104,6 +104,10 @@ h2 small{float:right;font-family:"Atkinson Hyperlegible",Arial,sans-serif;font-w
 .notes{max-height:38%;overflow:hidden;display:-webkit-flex;display:flex;-webkit-flex-wrap:wrap;flex-wrap:wrap;padding:.2em .1em 0}
 .note{width:48%;margin:0 4% .6em 0;padding:.6em .75em .7em;font-size:1.05em;line-height:1.25;color:#2d2a12;background:#fff4a8;border-radius:.15em .15em .9em .15em;box-shadow:0 .15em .35em rgba(0,0,0,.14);-webkit-transform:rotate(-1deg);transform:rotate(-1deg)}
 .note:nth-child(2n){margin-right:0;-webkit-transform:rotate(1deg);transform:rotate(1deg)}
+.note.urg{background:#d8ff1f;color:#1c2600;font-weight:700;border:.12em solid #9bc400;-webkit-animation:brilho 2s infinite;animation:brilho 2s infinite}
+.note.urg:before{content:"IMPORTANTE";display:block;font-size:.7em;letter-spacing:.08em;color:#c2185b;margin-bottom:.2em}
+@-webkit-keyframes brilho{0%,100%{box-shadow:0 0 .3em .1em rgba(200,255,0,.45)}50%{box-shadow:0 0 1em .35em rgba(200,255,0,.95)}}
+@keyframes brilho{0%,100%{box-shadow:0 0 .3em .1em rgba(200,255,0,.45)}50%{box-shadow:0 0 1em .35em rgba(200,255,0,.95)}}
 .note.verde{background:#d4f2dc;color:#0d3b22}.note.azul{background:#d6e8fb;color:#0e2f52}.note.rosa{background:#fbdbe6;color:#5a1830}
 .note small{display:block;font-size:.75em;opacity:.7;margin-top:.3em}
 footer{display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;padding:.3em 2em .7em;font-size:.95em;color:#587166}
@@ -242,8 +246,11 @@ function render(){
   if(qp.length){o+='<div class="grp">Quase prontos · pendências</div>';for(i=0;i<qp.length;i++)o+=card(qp[i],0)}
   if(!S.pac.length)o+='<div class="none">Nenhum paciente cadastrado</div>';
   $("pts").innerHTML=o;
-  var nt="",vis=0;for(i=0;i<NOTES.length;i++){var no=NOTES[i];if(no.ate&&key(no.ate)<hoje)continue;vis++;
-    var cc=no.c.indexOf("verde")===0?" verde":no.c.indexOf("azul")===0?" azul":no.c.indexOf("rosa")===0?" rosa":"";
+  /* "Urgente" (ou Fluorescente/Neon/Importante) aparece primeiro, em amarelo-limão fluorescente */
+  var urg=function(c){return c.indexOf("urg")===0||c.indexOf("fluo")===0||c.indexOf("neon")===0||c.indexOf("import")===0};
+  var NL=[];for(i=0;i<NOTES.length;i++)if(urg(NOTES[i].c))NL.push(NOTES[i]);for(i=0;i<NOTES.length;i++)if(!urg(NOTES[i].c))NL.push(NOTES[i]);
+  var nt="",vis=0;for(i=0;i<NL.length;i++){var no=NL[i];if(no.ate&&key(no.ate)<hoje)continue;vis++;
+    var cc=urg(no.c)?" urg":no.c.indexOf("verde")===0?" verde":no.c.indexOf("azul")===0?" azul":no.c.indexOf("rosa")===0?" rosa":"";
     nt+='<div class="note'+cc+(ringing(no,now)?" ring":"")+'">'+esc(no.t).replace(/\n/g,"<br>")+(no.hr?'<span class="al">Alarme '+no.hr+(no.ad?' · '+dm(no.ad):"")+'</span>':"")+(no.ate?'<small>até '+dm(no.ate)+'</small>':"")+'</div>'}
   $("notes").innerHTML=nt;$("notes").style.display=vis?"":"none";$("nh").style.display=vis?"":"none";
   $("st").innerHTML=SRC==="exemplo"?'<span class="ex">Dados de exemplo</span>':SRC==="offline"?'<span class="ex">Sem conexão com a planilha</span>':"";
